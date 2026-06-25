@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeV Luxury — Hôtel 4 Étoiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  * { cursor: none !important; }
+:root {
+    --rouge: #8E1616;
+    --rouge-dark: #6a1010;
+    --noir: #131010;
+    --footer: #722323;
+    --blanc: #ffffff;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --gold: #c9a84c;
+  }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    position: fixed; width: 14px; height: 14px;
+    background: var(--rouge); border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform .15s ease, background .2s;
+    mix-blend-mode: normal;
+  }
+  #cursor-ring {
+    position: fixed; width: 0px; height: 0px;
+    border: 1.5px solid rgba(142,22,22,.6); border-radius: 50%;
+    pointer-events: none; z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: transform .35s cubic-bezier(.17,.67,.83,.67), opacity .3s;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* ── KEV WATERMARK ── */
+  #watermark {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(160px, 30vw, 380px);
+    font-weight: 700;
+    color: rgba(142,22,22,0.055);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+    white-space: nowrap;
+    transition: top .1s linear;
+  }
+
+  /* ── HAMBURGER MENU ── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(19,16,16,.95) 0%, transparent 100%);
+    backdrop-filter: blur(6px);
+    transition: background .3s;
+  }
+  #nav.scrolled { background: rgba(19,16,16,.97); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--blanc); letter-spacing: .08em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rouge); }
+  .stars-nav { color: var(--gold); font-size: .75rem; display: block; letter-spacing: .2em; margin-top: -4px; }
+
+  #hamburger {
+    display: flex; flex-direction: column; gap: 6px;
+    width: 36px; padding: 4px; background: none; border: none;
+    z-index: 1100; position: relative;
+  }
+  #hamburger span {
+    display: block; height: 2px; background: var(--blanc);
+    border-radius: 2px;
+    transition: transform .35s ease, opacity .25s, width .3s;
+    transform-origin: center;
+  }
+  #hamburger span:nth-child(1) { width: 100%; }
+  #hamburger span:nth-child(2) { width: 70%; margin-left: auto; }
+  #hamburger span:nth-child(3) { width: 100%; }
+  #hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); width: 100%; }
+  #hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+  #hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  #menu-overlay {
+    position: fixed; inset: 0;
+    background: rgba(10,7,7,.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .4s ease;
+  }
+  #menu-overlay.open { opacity: 1; pointer-events: all; }
+
+  .menu-nav {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center;
+  }
+  .menu-nav a {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--blanc); text-decoration: none;
+    letter-spacing: .05em;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .4s ease, transform .4s ease, color .2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  #menu-overlay.open .menu-nav a {
+    opacity: 1; transform: translateY(0);
+  }
+  .menu-nav a:nth-child(1) { transition-delay: .1s; }
+  .menu-nav a:nth-child(2) { transition-delay: .17s; }
+  .menu-nav a:nth-child(3) { transition-delay: .24s; }
+  .menu-nav a:nth-child(4) { transition-delay: .31s; }
+  .menu-nav a:nth-child(5) { transition-delay: .38s; }
+  .menu-nav a:hover { color: var(--rouge); }
+  .menu-nav a .menu-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: .85rem; color: var(--rouge);
+    font-weight: 600; opacity: .7;
+  }
+  .menu-divider {
+    width: 60px; height: 1px; background: rgba(142,22,22,.35); margin: 8px auto;
+    opacity: 0; transition: opacity .4s .45s;
+  }
+  #menu-overlay.open .menu-divider { opacity: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 600px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  #hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1800&q=80') center/cover no-repeat;
+    transform: scale(1.07);
+    transition: transform 8s ease-out;
+  }
+  #hero-bg.loaded { transform: scale(1); }
+  #hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      170deg,
+      rgba(19,16,16,.3) 0%,
+      rgba(19,16,16,.15) 40%,
+      rgba(19,16,16,.85) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: clamp(40px, 8vw, 100px);
+    padding-bottom: clamp(60px, 10vw, 120px);
+    max-width: 800px;
+  }
+  .hero-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: .75rem; font-weight: 600;
+    letter-spacing: .35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 700; line-height: 1.05;
+    margin-bottom: 22px;
+    opacity: 0; animation: fadeUp .9s .5s forwards;
+  }
+  .hero-title em { color: var(--rouge); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(.9rem, 1.5vw, 1.1rem);
+    font-weight: 300; color: rgba(255,255,255,.75);
+    line-height: 1.7; max-width: 480px; margin-bottom: 38px;
+    opacity: 0; animation: fadeUp .9s .7s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--rouge); color: var(--blanc);
+    font-family: 'Raleway', sans-serif; font-weight: 600;
+    font-size: .85rem; letter-spacing: .18em; text-transform: uppercase;
+    padding: 16px 36px; text-decoration: none; border: none;
+    position: relative; overflow: hidden;
+    transition: background .3s, transform .2s;
+    opacity: 0; animation: fadeUp .9s .9s forwards;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: translateX(-100%);
+    transition: transform .5s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(100%); }
+  .btn-primary:hover { background: #a01a1a; transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; right: 48px; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: .68rem; letter-spacing: .25em; text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    opacity: 0; animation: fadeIn 1s 1.3s forwards;
+  }
+  .scroll-line {
+    width: 1.5px; height: 57px;
+    background: linear-gradient(to bottom, rgba(255,255,255,.0), rgba(255,255,255,.5));
+    animation: scrollPulse 2.4s ease-in-out infinite;
+  }
+
+  /* ── SECTIONS LAYOUT ── */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 60px); }
+
+  .section-label {
+    font-size: .72rem; font-weight: 600;
+    letter-spacing: .3em; text-transform: uppercase;
+    color: var(--rouge); margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .section-title span { color: var(--rouge); }
+  .section-body {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(255,255,255,.65); line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  #about { padding: 110px 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: clamp(340px, 50vw, 520px);
+    overflow: hidden;
+  }
+  .about-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .about-visual:hover img { transform: scale(1.04); }
+  .about-badge {
+    position: absolute; bottom: 28px; left: -24px;
+    background: var(--rouge); padding: 18px 26px;
+    font-family: 'Playfair Display', serif;
+  }
+  .about-badge strong {
+    display: block; font-size: 2.2rem; font-weight: 700; line-height: 1;
+  }
+  .about-badge span { font-size: .72rem; letter-spacing: .15em; opacity: .8; }
+
+  .about-info { padding: 20px 0; }
+  .about-services {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 36px;
+  }
+  .service-item {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 18px 20px;
+    backdrop-filter: blur(8px);
+    transition: border-color .3s, background .3s;
+  }
+  .service-item:hover { border-color: rgba(142,22,22,.5); background: rgba(142,22,22,.08); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .service-name { font-size: .85rem; font-weight: 600; letter-spacing: .05em; }
+  .service-desc { font-size: .78rem; color: rgba(255,255,255,.5); margin-top: 4px; line-height: 1.5; }
+
+  /* ── HOURS BANNER ── */
+  #hours {
+    background: var(--rouge);
+    padding: 30px 0;
+  }
+  .hours-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(20px, 5vw, 80px); flex-wrap: wrap;
+    text-align: center;
+  }
+  .hours-block strong {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+  }
+  .hours-block span { font-size: .8rem; letter-spacing: .15em; opacity: .85; }
+  .hours-sep { width: 1px; height: 40px; background: rgba(255,255,255,.3); }
+
+  /* ── ROOMS ── */
+  #rooms { padding: 110px 0; }
+  .rooms-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 52px; flex-wrap: wrap; gap: 20px;
+  }
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 24px;
+  }
+  .room-card {
+    position: relative; overflow: hidden;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    transition: transform .35s ease, border-color .3s;
+  }
+  .room-card:hover { transform: translateY(-6px); border-color: rgba(142,22,22,.5); }
+  .room-img {
+    position: relative; height: 230px; overflow: hidden;
+  }
+  .room-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .room-card:hover .room-img img { transform: scale(1.06); }
+  .room-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--rouge); padding: 5px 14px;
+    font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  }
+  .room-body { padding: 24px; }
+  .room-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 600; margin-bottom: 8px;
+  }
+  .room-desc { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.65; margin-bottom: 20px; }
+  .room-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--glass-border); padding-top: 16px;
+  }
+  .room-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700; color: var(--gold);
+  }
+  .room-price small {
+    font-family: 'Raleway', sans-serif;
+    font-size: .7rem; color: rgba(255,255,255,.45); font-weight: 400; display: block;
+  }
+  .btn-sm {
+    font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+    padding: 10px 20px; background: var(--rouge); color: var(--blanc);
+    border: none; text-decoration: none;
+    transition: background .25s, transform .2s;
+    display: inline-block;
+  }
+  .btn-sm:hover { background: #a01a1a; transform: translateY(-1px); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { padding: 110px 0; background: rgba(142,22,22,.04); }
+  .testi-header { text-align: center; margin-bottom: 60px; }
+  .testi-header .section-body { margin: 0 auto; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+  }
+  .testi-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 28px 26px;
+    backdrop-filter: blur(10px);
+    transition: border-color .3s, transform .3s;
+    position: relative;
+  }
+  .testi-card:hover { border-color: rgba(142,22,22,.45); transform: translateY(-4px); }
+  .testi-quote {
+    font-size: 2.5rem; color: var(--rouge); line-height: 1;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px; opacity: .6;
+  }
+  .testi-text {
+    font-size: .9rem; line-height: 1.75;
+    color: rgba(255,255,255,.75); margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testi-footer { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--rouge); display: flex; align-items: center;
+    justify-content: center; font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; flex-shrink: 0;
+  }
+  .testi-name {
+    font-weight: 600; font-size: .88rem; letter-spacing: .04em;
+  }
+  .testi-date { font-size: .72rem; color: rgba(255,255,255,.4); margin-top: 2px; }
+  .testi-stars { color: var(--gold); font-size: .85rem; }
+
+  /* ── BOOKING ── */
+  #booking { padding: 110px 0; }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+  .booking-form {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: clamp(28px, 4vw, 52px);
+    backdrop-filter: blur(12px);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: .72rem; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(255,255,255,.55); margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--glass-border);
+    color: var(--blanc); font-family: 'Raleway', sans-serif;
+    font-size: .9rem; outline: none;
+    transition: border-color .25s, background .25s;
+    appearance: none;
+  }
+  .form-group select option { background: #1a0e0e; color: var(--blanc); }
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--rouge);
+    background: rgba(142,22,22,.07);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .payment-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-bottom: 24px;
+  }
+  .payment-opt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--glass-border);
+    transition: border-color .25s, background .25s;
+    position: relative;
+  }
+  .payment-opt:has(input:checked) {
+    border-color: var(--rouge);
+    background: rgba(142,22,22,.1);
+  }
+  .payment-opt input[type="radio"] { accent-color: var(--rouge); width: 15px; height: 15px; }
+  .payment-opt label {
+    font-size: .82rem; font-weight: 600; letter-spacing: .05em;
+    margin: 0 !important; text-transform: none !important;
+    color: var(--blanc) !important;
+  }
+  .pay-icon { font-size: 1.1rem; }
+  .booking-info { padding: 20px 0; }
+  .booking-feat {
+    display: flex; flex-direction: column; gap: 22px;
+    margin-top: 36px;
+  }
+  .bfeat-item {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 20px; background: var(--glass);
+    border: 1px solid var(--glass-border);
+  }
+  .bfeat-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .bfeat-title { font-weight: 600; margin-bottom: 4px; }
+  .bfeat-desc { font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.5; }
+
+  /* ── CONTACT ── */
+  #contact { padding: 110px 0; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    margin-top: 52px;
+  }
+  .contact-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 36px 30px; text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform .3s, border-color .3s;
+  }
+  .contact-card:hover { transform: translateY(-5px); border-color: rgba(142,22,22,.5); }
+  .contact-icon { font-size: 2rem; margin-bottom: 16px; }
+  .contact-type {
+    font-size: .7rem; font-weight: 700; letter-spacing: .25em;
+    text-transform: uppercase; color: var(--rouge); margin-bottom: 8px;
+  }
+  .contact-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--blanc);
+    text-decoration: none; display: block;
+    transition: color .2s;
+  }
+  .contact-value:hover { color: var(--rouge); }
+
+  /* ── AIDE ── */
+  #aide { padding: 110px 0; background: rgba(142,22,22,.04); }
+  .aide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px; margin-top: 52px;
+  }
+  .aide-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    padding: 32px 28px; backdrop-filter: blur(10px);
+  }
+  .aide-step {
+    font-size: .68rem; font-weight: 700; letter-spacing: .3em;
+    text-transform: uppercase; color: var(--rouge); margin-bottom: 14px;
+  }
+  .aide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600; margin-bottom: 12px;
+  }
+  .aide-text {
+    font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.75;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--footer);
+    padding: 50px clamp(20px, 5vw, 60px) 30px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 22px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--blanc); letter-spacing: .1em;
+  }
+  .footer-logo span { color: rgba(255,255,255,.6); }
+  .footer-links {
+    display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;
+  }
+  .footer-links a {
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(255,255,255,.6); text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--blanc); }
+  .footer-divider {
+    width: 80px; height: 1px; background: rgba(255,255,255,.25);
+  }
+  .footer-credit {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.6rem; color: rgba(255,255,255,.9);
+    letter-spacing: .04em;
+  }
+  .footer-copy {
+    font-size: .72rem; color: rgba(255,255,255,.4);
+    letter-spacing: .1em;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #1a0e0e; border: 1px solid var(--rouge);
+    color: var(--blanc); padding: 16px 32px;
+    font-size: .88rem; z-index: 9999;
+    opacity: 0; transition: all .4s ease;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: .3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid, .booking-grid { grid-template-columns: 1fr; }
+    .about-badge { left: 0; }
+    #nav { padding: 16px 24px; }
+  }
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .payment-grid { grid-template-columns: 1fr 1fr; }
+    .about-services { grid-template-columns: 1fr; }
+    .hours-sep { display: none; }
+    .rooms-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Watermark -->
+<div id="watermark">KeV</div>
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">KeV<span> Luxury</span><small class="stars-nav">★ ★ ★ ★</small></a>
+  <button id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div id="menu-overlay">
+  <nav class="menu-nav">
+    <a href="#about" onclick="closeMenu()"><span class="menu-num">01</span> À Propos</a>
+    <a href="#rooms" onclick="closeMenu()"><span class="menu-num">02</span> Chambres & Tarifs</a>
+    <a href="#booking" onclick="closeMenu()"><span class="menu-num">03</span> Réservation</a>
+    <a href="#testimonials" onclick="closeMenu()"><span class="menu-num">04</span> Avis Clients</a>
+    <div class="menu-divider"></div>
+    <a href="#contact" onclick="closeMenu()"><span class="menu-num">05</span> Contact</a>
+    <a href="#aide" onclick="closeMenu()"><span class="menu-num">06</span> Aide</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div id="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Bienvenue à l'excellence ✦</p>
+    <h1 class="hero-title">L'Art de<br><em>l'Hospitalité</em><br>Redéfini</h1>
+    <p class="hero-sub">Une expérience hôtelière d'exception au cœur du luxe moderne. Chaque séjour est une histoire qui commence par votre confort.</p>
+    <a href="#booking" class="btn-primary">Réserver Votre Suite →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scrollez librement</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80" alt="Lobby KeV Luxury">
+        <div class="about-badge">
+          <strong>4★</strong>
+          <span>Excellence</span>
+        </div>
+      </div>
+      <div class="about-info reveal reveal-delay-1">
+        <p class="section-label">À Propos de Nous</p>
+        <h2 class="section-title">Un Refuge de <span>Prestige</span> Unique</h2>
+        <p class="section-body">KeV Luxury est plus qu'un hôtel — c'est une destination. Nous offrons à chaque voyageur une expérience personnalisée, mêlant élégance contemporaine et chaleur africaine. Nos suites raffinées, nos services d'exception et notre équipe dédiée font de chaque séjour un souvenir inoubliable.</p>
+        <div class="about-services">
+          <div class="service-item reveal reveal-delay-1">
+            <div class="service-icon">🏊</div>
+            <div class="service-name">Piscine Infinity</div>
+            <div class="service-desc">Vue panoramique avec accès 24h/24</div>
+          </div>
+          <div class="service-item reveal reveal-delay-2">
+            <div class="service-icon">🍽️</div>
+            <div class="service-name">Restaurant Gastronomique</div>
+            <div class="service-desc">Cuisine internationale & locale raffinée</div>
+          </div>
+          <div class="service-item reveal reveal-delay-2">
+            <div class="service-icon">💆</div>
+            <div class="service-name">Spa & Bien-être</div>
+            <div class="service-desc">Soins premium sur rendez-vous</div>
+          </div>
+          <div class="service-item reveal reveal-delay-3">
+            <div class="service-icon">🚗</div>
+            <div class="service-name">Conciergerie VIP</div>
+            <div class="service-desc">Transferts aéroport & services exclusifs</div>
+          </div>
+          <div class="service-item reveal reveal-delay-1">
+            <div class="service-icon">📶</div>
+            <div class="service-name">Wi-Fi Haut Débit</div>
+            <div class="service-desc">Fibre optique dans tous les espaces</div>
+          </div>
+          <div class="service-item reveal reveal-delay-2">
+            <div class="service-icon">🍾</div>
+            <div class="service-name">Bar & Lounge</div>
+            <div class="service-desc">Cocktails signature & cave à vins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<div id="hours">
+  <div class="hours-inner">
+    <div class="hours-block">
+      <strong>Lun — Ven</strong>
+      <span>08h00 — 23h00</span>
+    </div>
+    <div class="hours-sep"></div>
+    <div class="hours-block">
+      <strong>Sam — Dim</strong>
+      <span>Ouvert 24h/24</span>
+    </div>
+    <div class="hours-sep"></div>
+    <div class="hours-block">
+      <strong>7 Jours / 7</strong>
+      <span>Toujours disponibles</span>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-inner">
+    <div class="rooms-header">
+      <div class="reveal">
+        <p class="section-label">Nos Hébergements</p>
+        <h2 class="section-title">Chambres &amp; <span>Suites</span></h2>
+      </div>
+      <a href="#booking" class="btn-primary reveal">Voir Disponibilités →</a>
+    </div>
+    <div class="rooms-grid">
+
+      <div class="room-card reveal">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Chambre Standard">
+          <span class="room-tag">Standard</span>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Chambre Avec Douche</div>
+          <div class="room-desc">Espace confortable et élégant avec douche de luxe, literie premium et vue sur les jardins intérieurs.</div>
+          <div class="room-footer">
+            <div class="room-price">150 000 FCFA<small>/ nuit</small></div>
+            <a href="#booking" class="btn-sm">Réserver</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal reveal-delay-1">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=700&q=80" alt="Chambre Supérieure">
+          <span class="room-tag">Supérieure</span>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Chambre Supérieure</div>
+          <div class="room-desc">Grande chambre avec baignoire balnéo, terrasse privée et accès au salon VIP de l'hôtel.</div>
+          <div class="room-footer">
+            <div class="room-price">225 000 FCFA<small>/ nuit</small></div>
+            <a href="#booking" class="btn-sm">Réserver</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal reveal-delay-2">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=700&q=80" alt="Suite Junior">
+          <span class="room-tag">Suite Junior</span>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Suite Junior</div>
+          <div class="room-desc">Suite spacieuse avec coin salon séparé, mini-bar garni et accès prioritaire au spa de l'établissement.</div>
+          <div class="room-footer">
+            <div class="room-price">320 000 FCFA<small>/ nuit</small></div>
+            <a href="#booking" class="btn-sm">Réserver</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt="Suite Prestige">
+          <span class="room-tag">Prestige</span>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Suite Prestige</div>
+          <div class="room-desc">Deux pièces luxueuses avec jacuzzi panoramique, service en chambre 24h/24 et décoration exclusive.</div>
+          <div class="room-footer">
+            <div class="room-price">480 000 FCFA<small>/ nuit</small></div>
+            <a href="#booking" class="btn-sm">Réserver</a>
+          </div>
+        </div>
+      </div>
+ <div class="room-card reveal reveal-delay-1">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt="Suite Penthouse">
+          <span class="room-tag">Penthouse</span>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Suite Penthouse</div>
+          <div class="room-desc">L'ultime expérience : piscine privée en terrasse, vue 360°, butler personnel et gastronomie à domicile.</div>
+          <div class="room-footer">
+            <div class="room-price">850 000 FCFA<small>/ nuit</small></div>
+            <a href="#booking" class="btn-sm">Réserver</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal reveal-delay-2">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&q=80" alt="Suite Personnalisée">
+          <span class="room-tag">Sur Mesure</span>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Séjour Personnalisé</div>
+          <div class="room-desc">Vous avez des besoins spécifiques ? Anniversaire, lune de miel, séminaire… Contactez-nous pour une offre exclusive.</div>
+          <div class="room-footer">
+            <div class="room-price">Sur devis<small>contact requis</small></div>
+            <a href="#contact" class="btn-sm">Nous Contacter</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="testi-header reveal">
+      <p class="section-label">Ils Nous Font Confiance</p>
+      <h2 class="section-title">Avis de Nos <span>Clients</span></h2>
+      <p class="section-body">Des expériences authentiques, des moments inoubliables partagés par nos clients.</p>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Un séjour absolument magique. Les chambres sont d'une élégance rare et le service est irréprochable. J'ai eu l'impression d'être traité comme royauté du premier au dernier instant.</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">NB</div>
+          <div>
+            <div class="testi-name">NDONGO BACHELARD</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 3 semaines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">KeV Luxury a dépassé toutes mes attentes. La vue depuis la suite Prestige est à couper le souffle. Un hôtel qui mérite amplement ses 4 étoiles. Je reviendrai certainement !</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">ND</div>
+          <div>
+            <div class="testi-name">NDONGO DENSON</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 2 mois</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Une expérience hors du commun ! Le spa est paradisiaque et la cuisine gastronomique est à couper le souffle. Je recommande vivement à toute personne souhaitant vivre le vrai luxe.</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">TE</div>
+          <div>
+            <div class="testi-name">TEMGOUA EMMANUELA</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 5 semaines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Parfait pour une escapade romantique ! Mon partenaire et moi avons adoré la suite avec jacuzzi. Le personnel est aux petits soins, attentif à chaque détail. Un lieu d'exception !</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">EB</div>
+          <div>
+            <div class="testi-name">EBENYE BEAUTÉ</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 3 mois</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">J'ai séjourné pour un séminaire professionnel et je suis émerveillée par le niveau de prestation. Les salles de réunion sont ultra-modernes et la restauration est vraiment excellente.</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">MS</div>
+          <div>
+            <div class="testi-name">MATOUER SANDRA</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 6 semaines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">La chambre standard elle-même dépasse largement ce qu'on trouve dans les autres hôtels. Propreté irréprochable, confort maximal et ambiance très raffin ée. Bravo à toute l'équipe !</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">MC</div>
+          <div>
+            <div class="testi-name">MELOMBI CORALIE</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 2 mois</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">En tant que visiteur venu d'Europe, je peux confirmer que KeV Luxury rivalise avec les plus grands palaces. Une adresse à absolument connaître si vous passez par ici !</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">BR</div>
+          <div>
+            <div class="testi-name">BOUERDJILA ROMAIN</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 7 semaines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Quelle belle découverte ! La réservation en ligne était simple et rapide. À l'arrivée, l'accueil était chaleureux. La piscine infinity vue sur la ville est tout simplement incroyable.</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">PM</div>
+          <div>
+            <div class="testi-name">PENDA MARTIN</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 2 semaines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Un hôtel qui a compris que le luxe réside dans les détails. La literie est somptueuse, les produits de bain sont haut de gamme. Je me suis senti chez moi, en mieux ! Incontournable.</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">MJ</div>
+          <div>
+            <div class="testi-name">MOUMINI JEAN</div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-date">Il y a 1 mois</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="reveal">
+        <p class="section-label">Réservation</p>
+        <h2 class="section-title">Réservez Votre <span>Séjour</span></h2>
+        <p class="section-body" style="margin-bottom:0">Remplissez le formulaire ci-contre et notre équipe vous confirmera la disponibilité dans les 24 heures.</p>
+        <div class="booking-feat">
+          <div class="bfeat-item">
+            <div class="bfeat-icon">🔒</div>
+            <div>
+              <div class="bfeat-title">Paiement Sécurisé</div>
+              <div class="bfeat-desc">Toutes vos transactions sont cryptées et protégées par notre système de sécurité avancé.</div>
+            </div>
+          </div>
+          <div class="bfeat-item">
+            <div class="bfeat-icon">✨</div>
+            <div>
+              <div class="bfeat-title">Annulation Flexible</div>
+              <div class="bfeat-desc">Annulation gratuite jusqu'à 48h avant la date d'arrivée. Votre confort est notre priorité.</div>
+            </div>
+          </div>
+          <div class="bfeat-item">
+            <div class="bfeat-icon">🎁</div>
+            <div>
+              <div class="bfeat-title">Offres Exclusives</div>
+              <div class="bfeat-desc">Accédez à nos tarifs préférentiels en réservant directement sur notre site officiel.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form reveal reveal-delay-1">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:28px;font-weight:600;">Formulaire de Réservation</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" id="f-prenom" placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" id="f-nom" placeholder="Votre nom">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Arrivée</label>
+            <input type="date" id="f-arrive">
+          </div>
+          <div class="form-group">
+            <label>Départ</label>
+            <input type="date" id="f-depart">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Suite Choisie</label>
+          <select id="f-suite">
+            <option value="">— Sélectionner —</option>
+            <option>Chambre Avec Douche — 150 000 FCFA</option>
+            <option>Chambre Supérieure — 225 000 FCFA</option>
+            <option>Suite Junior — 320 000 FCFA</option>
+            <option>Suite Prestige — 480 000 FCFA</option>
+            <option>Suite Penthouse — 850 000 FCFA</option>
+            <option>Séjour Personnalisé — Sur devis</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mode de Paiement</label>
+          <div class="payment-grid">
+            <div class="payment-opt">
+              <input type="radio" name="pay" id="p-om" value="OM">
+              <span class="pay-icon">🟠</span>
+              <label for="p-om">Orange Money</label>
+            </div>
+            <div class="payment-opt">
+              <input type="radio" name="pay" id="p-momo" value="MOMO">
+              <span class="pay-icon">🟡</span>
+              <label for="p-momo">MTN Momo</label>
+            </div>
+            <div class="payment-opt">
+              <input type="radio" name="pay" id="p-pp" value="PP">
+              <span class="pay-icon">🔵</span>
+              <label for="p-pp">PayPal</label>
+            </div>
+            <div class="payment-opt">
+              <input type="radio" name="pay" id="p-visa" value="VISA">
+              <span class="pay-icon">💳</span>
+              <label for="p-visa">Carte Visa</label>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitBooking()">Confirmer la Réservation →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Nous <span>Joindre</span></h2>
+      <p class="section-body" style="margin:0 auto;">Notre équipe est disponible pour répondre à toutes vos demandes. N'hésitez pas à nous contacter via l'un des canaux ci-dessous.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-icon">📧</div>
+        <div class="contact-type">Email</div>
+        <a href="mailto:mkjean32@icloud.com" class="contact-value">mkjean32@icloud.com</a>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;">Réponse sous 24h</p>
+      </div>
+      <div class="contact-card reveal reveal-delay-1">
+        <div class="contact-icon">📱</div>
+        <div class="contact-type">WhatsApp</div>
+        <a href="https://wa.me/237658673732" target="_blank" class="contact-value">+237 658 673 732</a>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;">Réponse rapide disponible</p>
+      </div>
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="contact-icon">👻</div>
+        <div class="contact-type">Snapchat</div>
+        <a href="https://snapchat.com/add/mkjean1" target="_blank" class="contact-value">mkjean1</a>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;">Disponible quotidiennement</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AIDE -->
+<section id="aide">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label">Guide d'Utilisation</p>
+      <h2 class="section-title">Centre d'<span>Aide</span></h2>
+      <p class="section-body" style="margin:0 auto;">Tout ce dont vous avez besoin pour naviguer sur notre site et réserver votre séjour en toute simplicité.</p>
+    </div>
+    <div class="aide-grid">
+      <div class="aide-card reveal">
+        <div class="aide-step">Étape 01</div>
+        <div class="aide-title">🏠 Découvrir nos Offres</div>
+        <div class="aide-text">Ouvrez le menu en appuyant sur les trois traits en haut à droite. Cliquez sur "Chambres & Tarifs" pour consulter toutes nos chambres et suites disponibles avec leurs prix en FCFA. Chaque chambre dispose d'une description détaillée et de photos.</div>
+      </div>
+      <div class="aide-card reveal reveal-delay-1">
+        <div class="aide-step">Étape 02</div>
+        <div class="aide-title">📅 Faire une Réservation</div>
+        <div class="aide-text">Cliquez sur "Réserver" sous la chambre de votre choix ou rendez-vous dans la section "Réservation". Renseignez votre nom, prénom, dates de séjour, la suite désirée et votre mode de paiement préféré (Orange Money, MTN Momo, PayPal ou Visa).</div>
+      </div>
+      <div class="aide-card reveal reveal-delay-2">
+        <div class="aide-step">Étape 03</div>
+        <div class="aide-title">💬 Nous Contacter</div>
+        <div class="aide-text">Pour toute question ou demande personnalisée, rendez-vous dans la rubrique "Contact". Vous pouvez nous écrire par email à mkjean32@icloud.com, nous envoyer un message WhatsApp au +237 658 673 732, ou nous retrouver sur Snapchat : mkjean1.</div>
+      </div>
+      <div class="aide-card reveal">
+        <div class="aide-step">Étape 04</div>
+        <div class="aide-title"> Questions Fréquentes ❓</div>
+        <div class="aide-text">Le check-in est à 14h et le check-out à 12h. Nous acceptons les animaux de compagnie sur demande. Le parking est inclus pour les suites Prestige et Penthouse. Pour toute situation particulière, notre équipe est joignable 7j/7.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo reveal">KeV<span> Luxury</span> ★★★★</div>
+    <nav class="footer-links reveal">
+      <a href="#about">À Propos</a>
+      <a href="#rooms">Chambres</a>
+      <a href="#booking">Réservation</a>
+      <a href="#testimonials">Avis</a>
+      <a href="#contact">Contact</a>
+      <a href="#aide">Aide</a>
+    </nav>
+    <div class="footer-divider"></div>
+    <p class="footer-credit reveal">Conçu & Développé par MBOMBWE Kévin</p>
+    <p class="footer-copy">© 2026 KeV Luxury — Tous droits réservés</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✓ Réservation envoyée ! Nous vous contacterons dans delai de 24h à compté de maintenant.</div>
+<script>
+  // Cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a,button,.room-card,.testi-card,.contact-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(2.5)'; ring.style.opacity = '0'; });
+    el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '1'; });
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const overlay = document.getElementById('menu-overlay');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMenu() {
+    ham.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    // Watermark parallax
+    const wm = document.getElementById('watermark');
+    wm.style.top = (50 + window.scrollY * 0.015) + '%';
+  });
+
+  // Hero bg animation
+  window.addEventListener('load', () => {
+    document.getElementById('hero-bg').classList.add('loaded');
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Booking submit
+  function submitBooking() {
+    const p = document.getElementById('f-prenom').value.trim();
+    const n = document.getElementById('f-nom').value.trim();
+    const s = document.getElementById('f-suite').value;
+    const pay = document.querySelector('input[name="pay"]:checked');
+    if (!p || !n || !s || !pay) {
+      showToast('⚠️ Veuillez remplir tous les champs requis.', true); return;
+    }
+    showToast(`✓ Réservation de ${p} ${n} confirmée ! Nous vous contactons sous 24h.`);
+  }
+  function showToast(msg, err) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.borderColor = err ? '#c9a84c' : 'var(--rouge)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
